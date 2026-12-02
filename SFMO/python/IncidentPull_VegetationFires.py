@@ -893,7 +893,8 @@ def export_to_excel(incidents, client, department_id=None, entity_ids=None):
                     f'AND(DATE(VALUE(LEFT({utc_cell},4)),VALUE(MID({utc_cell},6,2)),VALUE(MID({utc_cell},9,2)))+'
                     f'TIME(VALUE(MID({utc_cell},12,2)),VALUE(MID({utc_cell},15,2)),VALUE(MID({utc_cell},18,2)))>='
                     f'DATE(VALUE(LEFT({utc_cell},4)),3,1)+MOD(8-WEEKDAY(DATE(VALUE(LEFT({utc_cell},4)),3,1)),7)+7+TIME(7,0,0),'
-                    f'DATE(VALUE(LEFT({utc_cell},4)),3,1)+MOD(8-WEEKDAY(DATE(VALUE(LEFT({utc_cell},4)),3,1)),7)+7+TIME(7,0,0)<'
+                    f'DATE(VALUE(LEFT({utc_cell},4)),VALUE(MID({utc_cell},6,2)),VALUE(MID({utc_cell},9,2)))+'
+                    f'TIME(VALUE(MID({utc_cell},12,2)),VALUE(MID({utc_cell},15,2)),VALUE(MID({utc_cell},18,2)))<'
                     f'DATE(VALUE(LEFT({utc_cell},4)),11,1)+MOD(8-WEEKDAY(DATE(VALUE(LEFT({utc_cell},4)),11,1)),7)+TIME(6,0,0)), '
                     f'TIME(4,0,0),TIME(5,0,0)))'
                 )
